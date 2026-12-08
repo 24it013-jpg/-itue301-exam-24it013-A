@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwiftParcel API - Documentation</title>
+    <style>
+      :root {
+        --blue: #1e3a8a;
+        --blue-light: #2563eb;
+        --bg: #f4f7fb;
+        --border: #dbe3ef;
+        --text: #1f2937;
+        --muted: #64748b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      header {
+        background: linear-gradient(135deg, var(--blue), var(--blue-light));
+        color: #fff;
+        padding: 32px 24px;
+      }
+      header h1 { margin: 0 0 6px; font-size: 26px; }
+      header p { margin: 0; opacity: 0.9; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+      .base {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-bottom: 24px;
+      }
+      .base code { color: var(--blue-light); font-weight: 600; }
+      h2 { font-size: 18px; margin: 28px 0 12px; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+        vertical-align: top;
+      }
+      th { background: #eaf0fa; color: var(--blue); font-size: 13px; }
+      tr:last-child td { border-bottom: none; }
+      .method {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .get { background: #2563eb; }
+      .post { background: #16a34a; }
+      .patch { background: #ea8c00; }
+      .auth-yes { color: #b91c1c; font-weight: 600; }
+      .auth-no { color: #16a34a; font-weight: 600; }
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-bottom: 16px;
+      }
+      .card h3 { margin: 0 0 10px; font-size: 15px; }
+      .path { font-family: Consolas, monospace; color: var(--blue); }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 13px;
+        margin: 10px 0 0;
+      }
+      .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+      .pill {
+        display: inline-block;
+        background: #eaf0fa;
+        color: var(--blue);
+        border-radius: 20px;
+        padding: 2px 10px;
+        font-size: 12px;
+        margin-right: 6px;
+      }
+      footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap" style="padding: 0;">
+        <h1>SwiftParcel API</h1>
+        <p>Courier Booking &amp; Tracking System - REST API (Express + MongoDB)</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="base">
+        <strong>Base URL:</strong> <code>http://localhost:5000/api/v1</code><br />
+        <strong>Auth:</strong> send <code>Authorization: Bearer &lt;JWT&gt;</code> on protected routes.
+        Tokens expire in 1 hour.
+        <div class="note">
+          <span class="pill">Richardson Maturity Model - Level 2</span>
+          Uses proper HTTP methods (GET/POST/PATCH), resource-based URLs and real HTTP
+          status codes (201, 400, 401, 403, 404, 409).
+        </div>
+      </div>
+
+      <h2>Endpoints</h2>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Path</th><th>Who</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="method post">POST</span></td><td>/auth/register</td><td class="auth-no">Public</td><td>Register a customer / agent</td></tr>
+          <tr><td><span class="method post">POST</span></td><td>/auth/login</td><td class="auth-no">Public</td><td>Login and get a JWT</td></tr>
+          <tr><td><span class="method get">GET</span></td><td>/auth/me</td><td class="auth-yes">Any user</td><td>Logged-in user's profile</td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td>/auth/me</td><td class="auth-yes">Any user</td><td>Update own name / phone</td></tr>
+          <tr><td><span class="method get">GET</span></td><td>/hubs</td><td class="auth-no">Public</td><td>List hubs (cached 60s, <code>X-Cache</code>)</td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td>/hubs/:id</td><td class="auth-yes">Agent/Admin</td><td>Update a hub (invalidates cache)</td></tr>
+          <tr><td><span class="method post">POST</span></td><td>/parcels</td><td class="auth-yes">Customer</td><td>Book a parcel (charge computed on server)</td></tr>
+          <tr><td><span class="method get">GET</span></td><td>/parcels/my</td><td class="auth-yes">Customer</td><td>My parcels, newest first, hub populated</td></tr>
+          <tr><td><span class="method get">GET</span></td><td>/parcels</td><td class="auth-yes">Agent/Admin</td><td>All parcels (agent dashboard), optional <code>?status=</code></td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td>/parcels/:id/cancel</td><td class="auth-yes">Owner</td><td>Cancel a <em>booked</em> parcel</td></tr>
+          <tr><td><span class="method patch">PATCH</span></td><td>/parcels/:id/status</td><td class="auth-yes">Agent/Admin</td><td>Advance status by one step only</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Sample request bodies</h2>
+
+      <div class="card">
+        <h3><span class="method post">POST</span> <span class="path">/auth/register</span></h3>
+        <pre>{
+  "name": "Ravi Patel",
+  "email": "ravi@example.com",
+  "password": "secret123",
+  "phone": "9876543210",
+  "role": "customer"
+}</pre>
+        <p class="note">Use <code>"role": "agent"</code> to create an agent account.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method post">POST</span> <span class="path">/auth/login</span></h3>
+        <pre>{
+  "email": "ravi@example.com",
+  "password": "secret123"
+}</pre>
+        <p class="note">Returns <code>{ user, token }</code>. Copy the token for protected routes.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method get">GET</span> <span class="path">/auth/me</span></h3>
+        <p class="note">Header: <code>Authorization: Bearer &lt;token&gt;</code>. Returns the logged-in user's profile (never the password).</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method patch">PATCH</span> <span class="path">/auth/me</span></h3>
+        <pre>{
+  "name": "Ravi Patel",
+  "phone": "9876543210"
+}</pre>
+        <p class="note">Header: <code>Authorization: Bearer &lt;token&gt;</code>. Updates your own profile only.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method get">GET</span> <span class="path">/hubs</span></h3>
+        <p class="note">No body. Watch the <code>X-Cache</code> response header: first call = MISS, next = HIT.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method post">POST</span> <span class="path">/parcels</span></h3>
+        <pre>{
+  "originHubId": "&lt;hub _id from GET /hubs&gt;",
+  "destinationCity": "Mumbai",
+  "weightKg": 3.5,
+  "serviceType": "express"
+}</pre>
+        <p class="note">
+          Charge = <code>50 + (20 x weightKg)</code>, x1.5 for express, rounded.
+          Any <code>charge</code> you send is ignored. Returns <strong>201</strong> with a
+          <code>SP...</code> tracking id.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method get">GET</span> <span class="path">/parcels/my</span></h3>
+        <p class="note">Header: <code>Authorization: Bearer &lt;token&gt;</code>. No body.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method get">GET</span> <span class="path">/parcels</span> <span class="auth-yes">(agent)</span></h3>
+        <p class="note">
+          Header: <code>Authorization: Bearer &lt;token&gt;</code>. Lists every parcel with the
+          customer and origin hub populated - used by the agent dashboard. Add
+          <code>?status=booked</code> to filter.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method patch">PATCH</span> <span class="path">/parcels/:id/cancel</span></h3>
+        <p class="note">Header: <code>Authorization: Bearer &lt;token&gt;</code>. No body. Only the owner and only a <code>booked</code> parcel.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method patch">PATCH</span> <span class="path">/parcels/:id/status</span> <span class="auth-yes">(agent)</span></h3>
+        <pre>{
+  "status": "in-transit"
+}</pre>
+        <p class="note">Flow: <code>booked &rarr; in-transit &rarr; out-for-delivery &rarr; delivered</code>. Only the next step is allowed.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="method patch">PATCH</span> <span class="path">/hubs/:id</span> <span class="auth-yes">(agent)</span></h3>
+        <pre>{
+  "isOperational": false
+}</pre>
+        <p class="note">Invalidates the hubs cache - the next <code>GET /hubs</code> returns MISS.</p>
+      </div>
+
+      <footer>SwiftParcel - ITUE301 Advanced Web Development Frameworks</footer>
+    </div>
+  </body>
+</html>

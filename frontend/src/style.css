@@ -1,0 +1,698 @@
+/* ===== SwiftParcel - global styles ===== */
+/* Professional blue & white colour scheme, simple and responsive. */
+
+:root {
+  --blue: #1a56db;
+  --blue-dark: #123f9e;
+  --blue-light: #e8f0fe;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d9e2ef;
+  --bg: #f4f7fc;
+  --white: #ffffff;
+  --danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: var(--blue);
+  color: var(--white);
+  padding: 0.9rem 1.5rem;
+}
+
+.navbar-brand a {
+  color: var(--white);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.navbar-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.navbar-links a:hover {
+  text-decoration: underline;
+}
+
+.navbar-user {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* ---------- Layout ---------- */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 6px rgba(26, 86, 219, 0.06);
+}
+
+.form-card {
+  max-width: 460px;
+}
+
+/* ---------- Forms ---------- */
+label {
+  display: block;
+  margin: 0.75rem 0 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--white);
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-light);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-small {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--blue-dark);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--white);
+  color: var(--white);
+}
+
+.card .btn-outline {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+  margin-top: 0.75rem;
+  width: 100%;
+}
+
+/* ---------- Messages ---------- */
+.info {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+  margin: 0.75rem 0;
+}
+
+/* ---------- Auth page ---------- */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding-top: 3rem;
+}
+
+.auth-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 6px 18px rgba(26, 86, 219, 0.1);
+}
+
+.auth-title {
+  color: var(--blue);
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.auth-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.toggle-btn.active {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 20px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+/* ---------- Parcel grid & cards ---------- */
+.parcel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.parcel-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(26, 86, 219, 0.06);
+}
+
+.parcel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tracking-id {
+  font-weight: 700;
+  color: var(--blue-dark);
+  font-size: 0.9rem;
+}
+
+.parcel-tags {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.parcel-card-body p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.parcel-card-body .label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--white);
+  text-transform: capitalize;
+}
+
+.badge-booked {
+  background: #2563eb; /* blue */
+}
+
+.badge-in-transit {
+  background: #f97316; /* orange */
+}
+
+.badge-out-for-delivery {
+  background: #7c3aed; /* purple */
+}
+
+.badge-delivered {
+  background: #16a34a; /* green */
+}
+
+.badge-cancelled {
+  background: #6b7280; /* grey */
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.tag-express {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #f59e0b;
+}
+
+/* ---------- Charge preview ---------- */
+.charge-preview {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: var(--blue-light);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.success-card {
+  border-left: 5px solid #16a34a;
+}
+
+/* ---------- Table ---------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+/* ---------- Navbar active link ---------- */
+.navbar-links .nav-link.active {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* ---------- Landing / hero ---------- */
+.landing {
+  background: linear-gradient(160deg, var(--blue-light) 0%, var(--bg) 55%);
+  min-height: calc(100vh - 66px);
+  padding: 2.5rem 1.5rem;
+}
+
+.landing-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.landing-hero {
+  flex: 1 1 420px;
+  max-width: 560px;
+  padding-top: 1rem;
+}
+
+.landing-title {
+  font-size: 3rem;
+  color: var(--blue);
+  margin: 0 0 0.5rem;
+}
+
+.landing-tagline {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: 0 0 2rem;
+  line-height: 1.5;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.feature-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem;
+  box-shadow: 0 2px 6px rgba(26, 86, 219, 0.06);
+}
+
+.feature-card h3 {
+  margin: 0.5rem 0 0.35rem;
+  color: var(--blue-dark);
+  font-size: 1rem;
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.feature-icon {
+  font-size: 1.6rem;
+}
+
+.landing .auth-card {
+  flex: 0 1 400px;
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard-hero {
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-subtitle {
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(26, 86, 219, 0.06);
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Account ---------- */
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.account-row {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.account-row .label {
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+/* ---------- API logger (floating panel) ---------- */
+.api-logger {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.api-logger-toggle {
+  background: var(--blue-dark);
+  color: var(--white);
+  border: none;
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.api-logger-toggle:hover {
+  background: var(--blue);
+}
+
+.api-logger-panel {
+  width: 380px;
+  max-width: calc(100vw - 2rem);
+  max-height: 60vh;
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  padding: 0.85rem;
+}
+
+.api-logger-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.api-logger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.api-logger-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.api-logger-item:last-child {
+  border-bottom: none;
+}
+
+.api-method {
+  font-weight: 700;
+  font-size: 0.65rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  color: var(--white);
+  min-width: 46px;
+  text-align: center;
+}
+
+.api-get {
+  background: #2563eb;
+}
+
+.api-post {
+  background: #16a34a;
+}
+
+.api-patch {
+  background: #ea8c00;
+}
+
+.api-delete {
+  background: #dc2626;
+}
+
+.api-path {
+  flex: 1;
+  font-family: Consolas, monospace;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.api-status {
+  font-weight: 700;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+.api-status.ok {
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+.api-status.bad {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.api-cache {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  background: var(--blue-light);
+  border-radius: 4px;
+  padding: 0.05rem 0.3rem;
+}
+
+.api-time {
+  color: var(--muted);
+  min-width: 44px;
+  text-align: right;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .parcel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .landing-title {
+    font-size: 2.2rem;
+  }
+
+  .landing-inner {
+    flex-direction: column;
+  }
+
+  .landing .auth-card {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}
